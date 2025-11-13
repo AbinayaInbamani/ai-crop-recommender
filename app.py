@@ -3,11 +3,11 @@ import requests
 
 API_KEY = "5bf504005b3fbb19c8821cbbbf702199"
 
-st.title("🌾 AI Weather-Based Crop Recommender")
+st.title("AI Weather-Based Crop Recommender")
 
 city = st.text_input("City", "Tallahassee")
-state = st.text_input("State Code", "FL")
-country = st.text_input("Country Code", "US")
+state = st.text_input("State", "FL")
+country = st.text_input("Country", "US")
 
 season = st.selectbox("Season", ["summer", "winter", "rainy"])
 soil = st.selectbox("Soil Type", ["clay", "sandy", "loamy", "red"])
@@ -25,7 +25,7 @@ if st.button("Get Crop Recommendation"):
         temperature = data["main"]["temp"]
         weather = data["weather"][0]["description"]
 
-        st.subheader("🌦 Live Weather")
+        st.subheader("Live Weather")
         st.write(f"Temperature: {temperature}°C")
         st.write(f"Condition: {weather}")
 
@@ -56,5 +56,5 @@ if st.button("Get Crop Recommendation"):
 
         crops = list(set(crops))
 
-        st.subheader("🌾 Recommended Crops")
+        st.subheader("Recommended Crops")
         st.success(", ".join(crops))
